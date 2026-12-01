@@ -3,8 +3,8 @@ package de.hdawg.rankinginfo.grpc;
 import java.util.NoSuchElementException;
 
 import io.grpc.Status;
-import net.devh.boot.grpc.server.advice.GrpcAdvice;
-import net.devh.boot.grpc.server.advice.GrpcExceptionHandler;
+import org.springframework.grpc.server.advice.GrpcAdvice;
+import org.springframework.grpc.server.advice.GrpcExceptionHandler;
 
 @GrpcAdvice
 public class GrpcExceptionAdvice {

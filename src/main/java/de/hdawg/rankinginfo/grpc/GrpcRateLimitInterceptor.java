@@ -8,14 +8,14 @@ import io.grpc.ServerCall;
 import io.grpc.ServerCallHandler;
 import io.grpc.ServerInterceptor;
 import io.grpc.Status;
-import net.devh.boot.grpc.server.interceptor.GrpcGlobalServerInterceptor;
 import org.springframework.core.annotation.Order;
+import org.springframework.grpc.server.GlobalServerInterceptor;
 import org.springframework.stereotype.Component;
 
 import de.hdawg.rankinginfo.api.security.RequestRateLimiter;
 
 @Component
-@GrpcGlobalServerInterceptor
+@GlobalServerInterceptor
 @Order(1)
 public class GrpcRateLimitInterceptor implements ServerInterceptor {
 

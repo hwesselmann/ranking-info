@@ -3,7 +3,7 @@ package de.hdawg.rankinginfo.grpc;
 import java.util.NoSuchElementException;
 
 import io.grpc.stub.StreamObserver;
-import net.devh.boot.grpc.server.service.GrpcService;
+import org.springframework.grpc.server.service.GrpcService;
 
 import de.hdawg.rankinginfo.domain.RankingCoding;
 import de.hdawg.rankinginfo.grpc.v1.GetPlayerRequest;

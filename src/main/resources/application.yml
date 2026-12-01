@@ -1,6 +1,18 @@
 spring:
+  grpc:
+    server:
+      port: 9090
+      reflection:
+        enabled: true
+      health:
+        enabled: true
   application:
     name: ranking-info
+  autoconfigure:
+    # gRPC OAuth2 resource-server support is unused (gRPC auth uses API tokens) and its bean
+    # conditions reference OAuth2 classes that are not on the classpath, which logs a WARN on
+    # every startup.
+    exclude: org.springframework.boot.grpc.server.autoconfigure.security.GrpcServerOAuth2ResourceServerAutoConfiguration
   profiles:
     active: dev
   liquibase:
@@ -25,12 +37,6 @@ api:
     # Caps how many per-key buckets the rate limiter holds. Callers are rate-limited before they
     # are authenticated, so this bounds memory against clients rotating their Authorization header.
     max-buckets: ${RATE_LIMIT_MAX_BUCKETS:10000}
-
-grpc:
-  server:
-    port: 9090
-    reflection-service-enabled: true
-    health-service-enabled: true
 
 import:
   folder: ${IMPORT_FOLDER:${user.home}/ranking-import}

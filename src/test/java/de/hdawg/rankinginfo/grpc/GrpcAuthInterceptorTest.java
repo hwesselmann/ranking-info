@@ -102,7 +102,7 @@ class GrpcAuthInterceptorTest {
 
   @Test
   void allowsReflectionWithoutToken() {
-    var call = mockCall("grpc.reflection.v1alpha.ServerReflection");
+    var call = mockCall("grpc.reflection.v1.ServerReflection");
     var headers = new Metadata();
     var called = new AtomicBoolean(false);
 
