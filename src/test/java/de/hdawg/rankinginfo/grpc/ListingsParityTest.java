@@ -91,12 +91,12 @@ class ListingsParityTest {
       var grpcItem = grpcResponse.getItems(i);
       assertEquals(restItem.get("dtb_id").asInt(), grpcItem.getDtbId());
       assertEquals(restItem.get("ranking_position").asInt(), grpcItem.getRankingPosition());
-      assertEquals(restItem.get("lastname").asText(), grpcItem.getLastname());
-      assertEquals(restItem.get("firstname").asText(), grpcItem.getFirstname());
-      assertEquals(restItem.get("nationality").asText(), grpcItem.getNationality());
-      assertEquals(restItem.get("club").asText(), grpcItem.getClub());
-      assertEquals(restItem.get("federation").asText(), grpcItem.getFederation());
-      assertEquals(restItem.get("score").asText(), grpcItem.getScore());
+      assertEquals(restItem.get("lastname").asString(), grpcItem.getLastname());
+      assertEquals(restItem.get("firstname").asString(), grpcItem.getFirstname());
+      assertEquals(restItem.get("nationality").asString(), grpcItem.getNationality());
+      assertEquals(restItem.get("club").asString(), grpcItem.getClub());
+      assertEquals(restItem.get("federation").asString(), grpcItem.getFederation());
+      assertEquals(restItem.get("score").asString(), grpcItem.getScore());
     }
   }
 }
