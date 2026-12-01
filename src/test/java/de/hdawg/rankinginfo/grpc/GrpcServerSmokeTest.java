@@ -1,6 +1,11 @@
 package de.hdawg.rankinginfo.grpc;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
@@ -8,7 +13,12 @@ import io.grpc.Metadata;
 import io.grpc.health.v1.HealthCheckRequest;
 import io.grpc.health.v1.HealthCheckResponse;
 import io.grpc.health.v1.HealthGrpc;
+import io.grpc.reflection.v1.ServerReflectionGrpc;
+import io.grpc.reflection.v1.ServerReflectionRequest;
+import io.grpc.reflection.v1.ServerReflectionResponse;
+import io.grpc.reflection.v1.ServiceResponse;
 import io.grpc.stub.MetadataUtils;
+import io.grpc.stub.StreamObserver;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -60,5 +70,41 @@ class GrpcServerSmokeTest {
     // business RPC.
     var response = stubWithBadAuth.check(HealthCheckRequest.newBuilder().build());
     assertEquals(HealthCheckResponse.ServingStatus.SERVING, response.getStatus());
+  }
+
+  @Test
+  @DisplayName("reflection lists the business services without an API token")
+  void reflectionListsServicesWithoutToken() throws Exception {
+    var result = new CompletableFuture<List<String>>();
+    var stub = ServerReflectionGrpc.newStub(channel);
+
+    var requests =
+        stub.serverReflectionInfo(
+            new StreamObserver<ServerReflectionResponse>() {
+              @Override
+              public void onNext(ServerReflectionResponse response) {
+                result.complete(
+                    response.getListServicesResponse().getServiceList().stream()
+                        .map(ServiceResponse::getName)
+                        .toList());
+              }
+
+              @Override
+              public void onError(Throwable t) {
+                result.completeExceptionally(t);
+              }
+
+              @Override
+              public void onCompleted() {
+                // The single response is handled in onNext.
+              }
+            });
+    requests.onNext(ServerReflectionRequest.newBuilder().setListServices("").build());
+    requests.onCompleted();
+
+    var services = result.get(10, TimeUnit.SECONDS);
+    assertTrue(services.contains("rankinginfo.v1.RankingService"), services::toString);
+    assertTrue(services.contains("rankinginfo.v1.PlayerService"), services::toString);
+    assertTrue(services.contains("rankinginfo.v1.ClubService"), services::toString);
   }
 }
