@@ -5,14 +5,14 @@ import io.grpc.ServerCall;
 import io.grpc.ServerCallHandler;
 import io.grpc.ServerInterceptor;
 import io.grpc.Status;
-import net.devh.boot.grpc.server.interceptor.GrpcGlobalServerInterceptor;
 import org.springframework.core.annotation.Order;
+import org.springframework.grpc.server.GlobalServerInterceptor;
 import org.springframework.stereotype.Component;
 
 import de.hdawg.rankinginfo.api.security.ApiTokenValidator;
 
 @Component
-@GrpcGlobalServerInterceptor
+@GlobalServerInterceptor
 @Order(2)
 public class GrpcAuthInterceptor implements ServerInterceptor {
 
