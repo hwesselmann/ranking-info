@@ -33,7 +33,21 @@ jobs:
         with:
           java-version: '25'
           distribution: 'temurin'
-          cache: maven
+
+      - name: Cache Maven repository
+        # Replaces setup-java's `cache: maven`, whose key is an exact pom.xml hash with no fallback:
+        # every pom change then re-downloaded all dependencies from Maven Central, which sometimes
+        # rate-limits shared runner IPs (HTTP 429). restore-keys falls back to the most recent
+        # cache, so only new or changed artifacts are downloaded.
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: |
+            maven-${{ runner.os }}-${{ github.job }}-
+            maven-${{ runner.os }}-
 
       - name: Build and test
         run: ./mvnw verify --no-transfer-progress
@@ -77,7 +91,21 @@ jobs:
         with:
           java-version: '25'
           distribution: 'temurin'
-          cache: maven
+
+      - name: Cache Maven repository
+        # Replaces setup-java's `cache: maven`, whose key is an exact pom.xml hash with no fallback:
+        # every pom change then re-downloaded all dependencies from Maven Central, which sometimes
+        # rate-limits shared runner IPs (HTTP 429). restore-keys falls back to the most recent
+        # cache, so only new or changed artifacts are downloaded.
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-${{ runner.os }}-${{ github.job }}-${{ hashFiles('**/pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: |
+            maven-${{ runner.os }}-${{ github.job }}-
+            maven-${{ runner.os }}-
 
       - name: SonarCloud analysis
         run: ./mvnw test jacoco:report sonar:sonar --no-transfer-progress
