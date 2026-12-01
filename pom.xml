@@ -25,8 +25,6 @@
     <opencsv.version>5.12.0</opencsv.version>
     <springdoc-openapi.version>3.2.1</springdoc-openapi.version>
     <bucket4j.version>8.23.0</bucket4j.version>
-    <protobuf-maven-plugin.version>0.6.1</protobuf-maven-plugin.version>
-    <os-maven-plugin.version>1.7.1</os-maven-plugin.version>
 
     <!-- Plugin versions -->
     <maven-enforcer-plugin.version>3.6.3</maven-enforcer-plugin.version>
@@ -149,19 +147,11 @@
   </dependencies>
 
   <build>
-    <extensions>
-      <extension>
-        <groupId>kr.motd.maven</groupId>
-        <artifactId>os-maven-plugin</artifactId>
-        <version>${os-maven-plugin.version}</version>
-      </extension>
-    </extensions>
     <pluginManagement>
       <plugins>
-        <!-- m2e (VSCode/Eclipse embedded Maven): the os-maven-plugin extension that resolves
-             os.detected.classifier isn't reliably re-initialized on every incremental auto-build,
-             which leaves the property unsubstituted and protoc resolution failing. Run protoc
-             codegen on project import/full build only; command-line `./mvnw` builds are unaffected. -->
+        <!-- m2e (VSCode/Eclipse embedded Maven): run protoc codegen on project import/full build
+             only, not on every incremental auto-build, since the .proto files rarely change.
+             Command-line `./mvnw` builds are unaffected. -->
         <plugin>
           <groupId>org.eclipse.m2e</groupId>
           <artifactId>lifecycle-mapping</artifactId>
@@ -171,12 +161,11 @@
               <pluginExecutions>
                 <pluginExecution>
                   <pluginExecutionFilter>
-                    <groupId>org.xolstice.maven.plugins</groupId>
+                    <groupId>io.github.ascopes</groupId>
                     <artifactId>protobuf-maven-plugin</artifactId>
                     <versionRange>[0.0,)</versionRange>
                     <goals>
-                      <goal>compile</goal>
-                      <goal>compile-custom</goal>
+                      <goal>generate</goal>
                     </goals>
                   </pluginExecutionFilter>
                   <action>
@@ -225,30 +214,13 @@
         <artifactId>spring-boot-maven-plugin</artifactId>
       </plugin>
 
-      <!-- Protobuf/gRPC codegen: runs in generate-sources, before jte-maven-plugin. protoc and
-           protoc-gen-grpc-java follow the protobuf-java/grpc-java versions managed by Spring Boot
-           so the generated code matches the runtime libraries. -->
+      <!-- Protobuf/gRPC codegen: runs in generate-sources, before jte-maven-plugin. Version,
+           protoc (protobuf-java.version), the protoc-gen-grpc-java plugin (grpc-java.version) and
+           the `generate` execution are all configured by spring-boot-starter-parent, so generated
+           code matches the runtime libraries. Sources are read from src/main/proto. -->
       <plugin>
-        <groupId>org.xolstice.maven.plugins</groupId>
+        <groupId>io.github.ascopes</groupId>
         <artifactId>protobuf-maven-plugin</artifactId>
-        <version>${protobuf-maven-plugin.version}</version>
-        <configuration>
-          <protocArtifact>
-            com.google.protobuf:protoc:${protobuf-java.version}:exe:${os.detected.classifier}
-          </protocArtifact>
-          <pluginId>grpc-java</pluginId>
-          <pluginArtifact>
-            io.grpc:protoc-gen-grpc-java:${grpc-java.version}:exe:${os.detected.classifier}
-          </pluginArtifact>
-        </configuration>
-        <executions>
-          <execution>
-            <goals>
-              <goal>compile</goal>
-              <goal>compile-custom</goal>
-            </goals>
-          </execution>
-        </executions>
       </plugin>
 
       <!-- jte: precompile templates into the JAR for production -->
