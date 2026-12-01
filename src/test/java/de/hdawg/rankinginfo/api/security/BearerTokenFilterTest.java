@@ -106,7 +106,7 @@ class BearerTokenFilterTest {
     filter().doFilter(request, response, noOpChain);
 
     var body = objectMapper.readTree(response.getContentAsString());
-    assertEquals("Unauthorized", body.get("error").textValue());
+    assertEquals("Unauthorized", body.get("error").stringValue());
   }
 
   @Test
