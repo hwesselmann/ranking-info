@@ -7,7 +7,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.2.0</version>
+    <version>4.2.1</version>
     <relativePath/>
   </parent>
 
@@ -23,17 +23,17 @@
     <jte.version>3.2.5</jte.version>
     <slice.version>1.0.0</slice.version>
     <opencsv.version>5.12.0</opencsv.version>
-    <springdoc-openapi.version>3.2.1</springdoc-openapi.version>
+    <springdoc-openapi.version>3.3.0</springdoc-openapi.version>
     <bucket4j.version>8.23.0</bucket4j.version>
 
     <!-- Plugin versions -->
-    <maven-enforcer-plugin.version>3.6.3</maven-enforcer-plugin.version>
-    <spotless-maven-plugin.version>3.7.0</spotless-maven-plugin.version>
-    <spotbugs-maven-plugin.version>4.10.2.0</spotbugs-maven-plugin.version>
+    <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
+    <spotless-maven-plugin.version>3.12.0</spotless-maven-plugin.version>
+    <spotbugs-maven-plugin.version>4.10.5.0</spotbugs-maven-plugin.version>
     <maven-pmd-plugin.version>3.28.0</maven-pmd-plugin.version>
-    <pmd.version>7.25.0</pmd.version>
-    <jacoco-maven-plugin.version>0.8.15</jacoco-maven-plugin.version>
-    <sonar-maven-plugin.version>5.7.0.6970</sonar-maven-plugin.version>
+    <pmd.version>7.30.0</pmd.version>
+    <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
+    <sonar-maven-plugin.version>5.9.0.7382</sonar-maven-plugin.version>
 
     <!-- SonarCloud -->
     <sonar.projectKey>hwesselmann_ranking-info2</sonar.projectKey>
